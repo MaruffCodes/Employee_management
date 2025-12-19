@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const attendanceController = require('../controllers/attendanceController.js');
+const auth = require('../middleware/auth.js');
+const roleCheck = require('../middleware/roleCheck.js'); router.post('/mark-in', auth, attendanceController.markIn);
+router.post('/mark-out', auth, attendanceController.markOut);
+router.get('/today-status', auth, attendanceController.getTodayStatus);
+router.get('/my-attendance', auth, attendanceController.getAttendance);
+router.get('/all', auth, roleCheck('admin', 'team_lead'), attendanceController.getAllAttendance);
+router.get('/:userId', auth, roleCheck('admin', 'team_lead'), attendanceController.getAttendance); module.exports = router;

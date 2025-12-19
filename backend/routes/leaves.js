@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const leaveController = require('../controllers/leaveController.js');
+const auth = require('../middleware/auth.js');
+const roleCheck = require('../middleware/roleCheck.js'); router.post('/', auth, leaveController.applyLeave);
+router.get('/my-leaves', auth, leaveController.getLeaves);
+router.get('/balance', auth, leaveController.getLeaveBalance);
+router.get('/all', auth, roleCheck('admin', 'team_lead'), leaveController.getAllLeaves);
+router.put('/:id/approve', auth, roleCheck('admin', 'team_lead'), leaveController.approveLeave);
+router.put('/:id/reject', auth, roleCheck('admin', 'team_lead'), leaveController.rejectLeave); module.exports = router;
